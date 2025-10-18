@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Velvet Vogue</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="scripts.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Velvet Vogue</div>
+        <.nav-links>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </.nav-links>
+    </header>
+
+    <main class="products">
+        <h1>Our Products</h1>
+        <div class="filter-bar">
+            <label for="category">Category:</label>
+            <select id="category">
+                <option value="all">All</option>
+                <option value="men">Men's Wear</option>
+                <option value="women">Women's Wear</option>
+                <option value="accessories">Accessories</option>
+            </select>
+        </div>
+
+        <div class="product-list">
+            <div class="product-item" data-category="men">
+                <img src="images/men1.jpg" alt="Men's T-Shirt">
+                <h3>Men's T-Shirt</h3>
+                <p>$20.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+            <div class="product-item" data-category="women">
+                <img src="images/women1.jpg" alt="Women's Dress">
+                <h3>Women's Dress</h3>
+                <p>$45.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+            <!-- Add more product items -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Velvet Vogue | All rights reserved</p>
+    </footer>
+</body>
+</html>

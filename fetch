@@ -1,0 +1,37 @@
+<?php
+session_start();
+include 'db.php';
+
+// Validate session
+if (!isset($_SESSION['user_id']) || !is_numeric($_SESSION['user_id'])) {
+    echo json_encode(["error" => "Invalid session or user not logged in."]);
+    exit;
+}
+
+// Safely get the user ID
+$user_id = intval($_SESSION['user_id']);
+
+// Use a prepared statement for secure querying
+$stmt = $conn->prepare("
+    SELECT cart.*, products.name AS product_name, products.price AS product_price 
+    FROM cart 
+    INNER JOIN products ON cart.product_id = products.id 
+    WHERE cart.user_id = ?
+");
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
+
+$result = $stmt->get_result();
+
+$cart = [];
+while ($row = $result->fetch_assoc()) {
+    $cart[] = $row;
+}
+
+// Send the cart data as a JSON response
+echo json_encode($cart);
+
+// Close statement and connection
+$stmt->close();
+$conn->close();
+?>

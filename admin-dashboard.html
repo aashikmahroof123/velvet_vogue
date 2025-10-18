@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Velvet Vogue</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>Velvet Vogue Admin Dashboard</h1>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="admin-dashboard.php">Dashboard</a>
+        <a href="add-product.php">Add Product</a>
+        <a href="manage-users.php">Manage Users</a>
+        <a href="logout.php">Logout</a>
+    </nav>
+
+    <!-- Main Content Section -->
+    <div class="container">
+        <h2>Product List</h2>
+
+        <!-- Product Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Placeholder rows; Replace with PHP code or dynamic content -->
+                <tr>
+                    <td>1</td>
+                    <td>sarees</td>
+                    <td>$29.99</td>
+                    <td>100</td>
+                    <td>
+                        <a href="edit-product.php?id=1">Edit</a> |
+                        <a href="delete-product.php?id=1">Delete</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>hoodies</td>
+                    <td>$19.99</td>
+                    <td>50</td>
+                    <td>
+                        <a href="edit-product.php?id=2">Edit</a> |
+                        <a href="delete-product.php?id=2">Delete</a>
+                    </td>
+                </tr>
+                <!-- More rows can be added dynamically -->
+            </tbody>
+        </table>
+
+        <!-- Add Product Button -->
+        <button onclick="window.location.href='add-product.php'">Add New Product</button>
+    </div>
+</body>
+</html>
